@@ -130,7 +130,7 @@ python fcc_courses.py
 Then generate Markdown:
 
 ```bash
-python csv_to_markdown.py
+python to_md.py
 ```
 
 ## Output Files
@@ -149,25 +149,6 @@ The CSV contains structured course data with these columns:
 
 The Markdown file contains a cleaned and readable list of extracted resources, sorted by relevance.
 
-## Example CSV Row
-
-```csv
-title,description,url,subject,matched_keywords
-Learn Databases And SQL From Harvard University,"freeCodeCamp just published an in-depth Harvard course that will teach you SQL and relational databases...",https://www.freecodecamp.org/news/learn-databases-and-sql-from-harvard-university,Learn SQL and Relational Databases from Harvard [Free 11-hour Course],"database, databases, postgres, postgresql, sql"
-```
-
-## Example Markdown Entry
-
-```md
-### 1. Learn Databases And SQL From Harvard University
-
-**Link:** https://www.freecodecamp.org/news/learn-databases-and-sql-from-harvard-university  
-**Keywords (5):** `database` · `databases` · `postgres` · `postgresql` · `sql`  
-**Newsletter:** Learn SQL and Relational Databases from Harvard [Free 11-hour Course]
-
-freeCodeCamp just published an in-depth Harvard course that will teach you SQL and relational databases...
-```
-
 ## Sorting Logic
 
 Courses are sorted by:
@@ -182,21 +163,8 @@ This makes the most data-engineering-relevant resources appear first.
 You can customize the extractor by editing:
 - `DATA_ENG_KEYWORDS` in `fcc_courses.py`
 - excluded links like `podcast`, `donate`, or unsubscribe URLs
-- sort logic in `csv_to_markdown.py`
+- sort logic in `to_md.py`
 
-## Suggested `.gitignore`
-
-```gitignore
-/venv/
-/.venv/
-/secrets/
-token.pickle
-data_eng_courses.csv
-data_eng_courses.md
-debug_output.txt
-__pycache__/
-*.pyc
-```
 
 ## Limitations
 
@@ -204,28 +172,6 @@ __pycache__/
 - Some borderline resources may still match if they contain relevant keywords
 - The script currently rebuilds the CSV from scratch on each run unless you implement incremental logic
 
-## Future Improvements
-
-Possible next steps:
-- incremental processing of only new emails
-- fetching real page titles from freeCodeCamp pages
-- better classification of courses vs articles vs books vs handbooks
-- scoring courses by stronger relevance rules
-- exporting to Notion or a database
-- turning this into a small CLI tool
-
-## Why This Project Is Useful
-
-This project is a practical example of:
-- Gmail API integration
-- OAuth authentication
-- email parsing
-- text processing
-- keyword-based filtering
-- CSV and Markdown export
-- lightweight automation for personal knowledge management
-
-It is also a nice portfolio project for data engineering / automation / Python scripting practice.
 
 ## License
 
